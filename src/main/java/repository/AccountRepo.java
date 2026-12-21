@@ -53,4 +53,16 @@ public class AccountRepo {
 
         return -1;
     }
+
+    public static float getBalance(long accountNumber) throws SQLException {
+        String query = "select initial_balance from account where account_number = ?";
+        st = con.prepareStatement(query);
+        st.setLong(1,accountNumber);
+        ResultSet result = st.executeQuery();
+
+        if (result.next()) {
+            return result.getLong(1);
+        }
+        return -1.0f;
+    }
  }

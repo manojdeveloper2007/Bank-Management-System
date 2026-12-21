@@ -51,4 +51,20 @@ public class UserRepo {
         return -1;
     }
 
+    public static boolean checkLogin(int id , String name) throws SQLException {
+        String query = "select exists (select 1 from users where id = ? and name = ?)";
+        st = con.prepareStatement(query);
+        st.setInt(1 , id);
+        st.setString(2 , name);
+        ResultSet rs = st.executeQuery();
+
+        if (rs.next()) {
+            boolean exist = rs.getBoolean(1);
+            if (exist) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

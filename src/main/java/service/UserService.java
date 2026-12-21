@@ -21,4 +21,14 @@ public class UserService {
 //        create a new user
         return UserRepo.createUser(newUser);
     }
+
+    public static boolean login() throws SQLException {
+        System.out.print("Enter User ID : ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter User Name : ");
+        String name = sc.nextLine();
+
+        return UserRepo.checkLogin(id,name);
+    }
 }

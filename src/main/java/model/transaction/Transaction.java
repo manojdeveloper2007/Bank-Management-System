@@ -1,31 +1,31 @@
 package model.transaction;
 
 abstract public class Transaction {
-    private int toAccount;
-    private int fromAccount;
+    private long toAccount;
+    private long fromAccount;
     private float transactionAmount;
     private String transactionType;
 
-    public Transaction(int toAccount, int fromAccount, float transactionAmount, String transactionType) {
+    public Transaction(long toAccount, long fromAccount, float transactionAmount, String transactionType) {
         this.toAccount = toAccount;
         this.fromAccount = fromAccount;
         this.transactionAmount = transactionAmount;
         this.transactionType = transactionType;
     }
 
-    public int getToAccount() {
+    public long getToAccount() {
         return toAccount;
     }
 
-    public void setToAccount(int toAccount) {
+    public void setToAccount(long toAccount) {
         this.toAccount = toAccount;
     }
 
-    public int getFromAccount() {
+    public long getFromAccount() {
         return fromAccount;
     }
 
-    public void setFromAccount(int fromAccount) {
+    public void setFromAccount(long fromAccount) {
         this.fromAccount = fromAccount;
     }
 

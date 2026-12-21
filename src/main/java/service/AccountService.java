@@ -34,4 +34,10 @@ public class AccountService {
             }
         }
     }
+
+    public static float checkBalance() throws SQLException {
+        System.out.print("Enter your Account Number : ");
+        long accountNumber = sc.nextLong();
+        return AccountRepo.getBalance(accountNumber);
+    }
 }

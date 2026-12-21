@@ -1,7 +1,7 @@
 package model.transaction;
 
 public class Withdraw extends Transaction {
-    public Withdraw(int toAccount, int fromAccount, float transactionAmount, String transactionType) {
+    public Withdraw(long toAccount, long fromAccount, float transactionAmount) {
         super(toAccount, fromAccount, transactionAmount, "withdraw");
     }
 }

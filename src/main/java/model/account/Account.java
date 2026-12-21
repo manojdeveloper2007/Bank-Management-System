@@ -1,6 +1,6 @@
 package model.account;
 
-abstract class Account {
+public abstract class Account {
     private float initialBalance;
     private String accountType;
 

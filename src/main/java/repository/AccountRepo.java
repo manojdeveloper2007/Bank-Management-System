@@ -61,7 +61,7 @@ public class AccountRepo {
         ResultSet result = st.executeQuery();
 
         if (result.next()) {
-            return result.getLong(1);
+            return result.getFloat(1);
         }
         return -1.0f;
     }

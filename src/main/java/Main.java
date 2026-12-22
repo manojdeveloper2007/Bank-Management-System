@@ -1,11 +1,14 @@
 import java.sql.SQLException;
 import java.util.Scanner;
+
+import model.transaction.Transaction;
 import service.AccountService;
 import service.TransactionService;
 import service.UserService;
 
 public class Main {
-    public static void main(String[] args) throws SQLException {
+
+    public static void authLayers() throws SQLException {
 
         Scanner sc = new Scanner(System.in);
         int choice;
@@ -15,7 +18,7 @@ public class Main {
 
         while (true) {
             System.out.println("1 . Signup");
-            System.out.println("2 . Login\nEnter your choice : ");
+            System.out.print("2 . Login\nEnter your choice : ");
             choice = sc.nextInt();
 
             if (choice == 1) {
@@ -31,20 +34,30 @@ public class Main {
             else if (choice == 2) {
                 if (UserService.login()) {
                     System.out.println("Login successfully");
+                    System.out.println();
                     break;
                 }
 
                 else{
                     System.out.println("Login failed");
+                    System.out.println();
                 }
             }
 
             else {
                 System.out.println("Invalid choice...");
+                System.out.println();
             }
 
-
         }
+    }
+
+    public static void main(String[] args) throws SQLException {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        authLayers();
 
         while (true) {
             System.out.println();
@@ -52,12 +65,13 @@ public class Main {
             System.out.println("2 . Money Transfer");
             System.out.println("3 . Deposit");
             System.out.println("4 . Withdraw");
-            System.out.println("5 . Exit");
+            System.out.println("5 . Logout");
+            System.out.println("6 . Exit");
             System.out.println();
             System.out.print("Enter your choice : ");
-            int opt = sc.nextInt();
+            choice = sc.nextInt();
 
-            if(opt == 1) {
+            if(choice == 1) {
                 float balance = AccountService.checkBalance();
                 if (balance == -1.0f) {
                     System.out.println("Account Number is not exist");
@@ -68,20 +82,25 @@ public class Main {
                 }
             }
 
-            else if (opt == 2) {
+            else if (choice == 2) {
                 // ***** processing *****
                 TransactionService.moneyTransfer();
             }
 
-            else if (opt == 3) {
-
+            else if (choice == 3) {
+                TransactionService.depositMoney();
             }
 
-            else if (opt == 4) {
-
+            else if (choice == 4) {
+                TransactionService.withDrawMoney();
             }
 
-            else if (opt == 5) {
+            else if (choice == 5) {
+                System.out.println();
+                authLayers();
+            }
+
+            else if (choice == 6) {
                 System.out.println("Thank you !");
                 break;
             }

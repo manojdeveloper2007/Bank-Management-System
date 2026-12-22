@@ -13,6 +13,12 @@ abstract public class Transaction {
         this.transactionType = transactionType;
     }
 
+    public Transaction(long account_number,float amount,String transactionType) {
+        this.toAccount = account_number;
+        this.transactionAmount = amount;
+        this.transactionType = transactionType;
+    }
+
     public long getToAccount() {
         return toAccount;
     }

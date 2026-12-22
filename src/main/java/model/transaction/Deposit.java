@@ -2,7 +2,7 @@ package model.transaction;
 
 public class Deposit extends Transaction {
 
-    public Deposit(long toAccount, long fromAccount, float transactionAmount) {
-        super(toAccount, fromAccount, transactionAmount, "deposit");
+    public Deposit(long toAccount, float transactionAmount) {
+        super(toAccount,transactionAmount, "deposit");
     }
 }
